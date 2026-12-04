@@ -74,7 +74,7 @@ helmCharts:
       models:
         pull:
           # Vision model for Keystone event descriptions (apps/keystone).
-          - qwen2.5vl:3b
+          - qwen3.5:4b
     ingress:
       enabled: true
       className: cilium

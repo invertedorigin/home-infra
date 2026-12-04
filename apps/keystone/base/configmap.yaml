@@ -29,7 +29,7 @@ data:
     vision:
       provider: ollama
       base_url: http://ollama.ollama.svc.cluster.local:11434
-      model: qwen2.5vl:3b
+      model: qwen3.5:4b
       keep_alive: 24h
       # CPU-only Ollama: one caption with three frames can take a minute.
       timeout_seconds: 180

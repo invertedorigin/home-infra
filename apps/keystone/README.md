@@ -21,7 +21,7 @@ and the virtual AI Port are off (see `configmap.yaml`).
 
 1. Doppler key `CLOUDFLARE_R2_URL_KEYSTONE` (Volsync restic repository).
 2. UniFi DHCP reservation for MAC `6e:e0:ec:5f:3b:66`.
-3. Ollama running (`apps/ollama/overlays/apps`) with `qwen2.5vl:3b`.
+3. Ollama running (`apps/ollama/overlays/apps`) with `qwen3.5:4b`.
 
 ## Adopt
 
