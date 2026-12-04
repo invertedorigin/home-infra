@@ -1,0 +1,73 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Ollama only, for in-cluster clients such as apps/unifi-protect-ai.
+# Open WebUI and the unauthenticated ingresses stay off; use the disabled
+# overlay's full base if they are wanted again.
+resources:
+- ../../base
+
+patches:
+- patch: |-
+    $patch: delete
+    apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      name: ollama
+      namespace: ollama
+- patch: |-
+    $patch: delete
+    apiVersion: networking.k8s.io/v1
+    kind: Ingress
+    metadata:
+      name: open-webui
+      namespace: ollama
+- patch: |-
+    $patch: delete
+    apiVersion: apps/v1
+    kind: StatefulSet
+    metadata:
+      name: open-webui
+      namespace: ollama
+- patch: |-
+    $patch: delete
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: open-webui-redis
+      namespace: ollama
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: open-webui
+      namespace: ollama
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Service
+    metadata:
+      name: open-webui-redis
+      namespace: ollama
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: ServiceAccount
+    metadata:
+      name: open-webui-sa
+      namespace: ollama
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: open-webui
+      namespace: ollama
+- patch: |-
+    $patch: delete
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      name: ollama-test-connection
+      namespace: ollama

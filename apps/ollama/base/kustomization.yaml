@@ -62,9 +62,19 @@ helmCharts:
       rollingUpdate:
         maxSurge: 0
         maxUnavailable: 1
+    resources:
+      requests:
+        cpu: "4"
+        memory: 8Gi
+      limits:
+        memory: 16Gi
     ollama:
       gpu:
         enabled: false
+      models:
+        pull:
+          # Vision model for the UniFi Protect AI Key (apps/unifi-protect-ai).
+          - qwen2.5vl:3b
     ingress:
       enabled: true
       className: cilium

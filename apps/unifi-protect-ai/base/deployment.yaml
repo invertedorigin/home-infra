@@ -1,0 +1,125 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: main
+    app.kubernetes.io/instance: local-aikey
+    app.kubernetes.io/name: local-aikey
+  name: local-aikey
+spec:
+  # Never run two copies of an adopted identity.
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: main
+      app.kubernetes.io/instance: local-aikey
+      app.kubernetes.io/name: local-aikey
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: main
+        app.kubernetes.io/instance: local-aikey
+        app.kubernetes.io/name: local-aikey
+      annotations:
+        # Fixed MAC so the UniFi DHCP reservation gives the AI Key a stable LAN IP.
+        k8s.v1.cni.cncf.io/networks: |-
+          [
+            {
+              "name": "macvlan-conf-dhcp-sbr",
+              "namespace": "kube-system",
+              "mac": "46:f4:92:b6:82:23"
+            }
+          ]
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      imagePullSecrets:
+        - name: ghcr-pull-secret
+      securityContext:
+        fsGroup: 10001
+        # Always would re-chmod the identity's 0600 files and fail upstream checks.
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: route-controller-via-lan
+          image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+          command:
+            - /bin/sh
+            - -ec
+            - |-
+              for _ in $(seq 1 30); do
+                ip -4 addr show dev net1 | grep -q inet && break
+                sleep 1
+              done
+              ip -4 addr show dev net1 | grep inet
+              ip route replace "${CONTROLLER_IP}/32" dev net1
+              ip route get "${CONTROLLER_IP}"
+          envFrom:
+            - configMapRef:
+                name: local-aikey
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+                - NET_ADMIN
+              drop:
+                - ALL
+            runAsNonRoot: false
+            runAsUser: 0
+      containers:
+        - name: main
+          image: ghcr.io/invertedorigin/local-aikey:63551dc0fd37
+          # Stays idle until `local-aikey setup` has created /state/key/config.json
+          # (see README.md). Touch /state/hold to pause it for maintenance.
+          command:
+            - /bin/sh
+            - -c
+            - |-
+              if [ -f /state/key/config.json ] && [ ! -e /state/hold ]; then
+                exec local-aikey run --config /state/key/config.json
+              fi
+              echo "local-aikey idle: no /state/key/config.json or /state/hold present"
+              exec sleep 2147483647
+          env:
+            - name: TZ
+              value: America/Denver
+          ports:
+            - containerPort: 8080
+              name: management
+              protocol: TCP
+            - containerPort: 10001
+              name: discovery
+              protocol: UDP
+          resources:
+            requests:
+              cpu: 50m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 10001
+            runAsNonRoot: true
+            runAsUser: 10001
+          volumeMounts:
+            - mountPath: /state
+              name: state
+            - mountPath: /tmp
+              name: tmp
+      terminationGracePeriodSeconds: 30
+      volumes:
+        - name: state
+          persistentVolumeClaim:
+            claimName: local-aikey-state
+        - name: tmp
+          emptyDir:
+            medium: Memory
+            sizeLimit: 256Mi
