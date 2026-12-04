@@ -50,8 +50,8 @@ jobs:
           context: .
           platforms: linux/amd64
           push: true
-          build-args: |
-            SOURCE_BUNDLE_URL=https://github.com/${{ env.UPSTREAM_REPO }}/archive/${{ env.UPSTREAM_SHA }}.tar.gz
+          # No SOURCE_BUNDLE_URL: upstream only accepts its own release.json URLs,
+          # and the image then carries a "do not distribute" notice (private package).
           tags: |
             ${{ env.IMAGE }}:${{ env.TAG }}
           labels: |
