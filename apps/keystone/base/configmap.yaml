@@ -33,7 +33,8 @@ data:
       keep_alive: 24h
       # CPU-only Ollama: one caption with three frames can take a minute.
       timeout_seconds: 180
-      frame_layout: hybrid
+      # strip: one labeled tiled image per event, about half the CPU time of separate frames.
+      frame_layout: strip
       max_concurrency: 1
 
     acceleration:
