@@ -1,9 +1,0 @@
-apiVersion: v1
-kind: Namespace
-metadata:
-  name: unifi-protect-ai
-  labels:
-    # The init container needs NET_ADMIN to route controller traffic via net1.
-    pod-security.kubernetes.io/enforce: privileged
-  annotations:
-    volsync.backube/privileged-movers: "true"

@@ -1,8 +1,0 @@
-apiVersion: v1
-kind: ConfigMap
-metadata:
-  name: local-aikey
-data:
-  # UniFi Protect console. Controller traffic is routed out of the macvlan
-  # interface so Protect sees the AI Key's own LAN address.
-  CONTROLLER_IP: "10.0.1.1"
