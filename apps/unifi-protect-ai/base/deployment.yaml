@@ -70,6 +70,31 @@ spec:
                 - ALL
             runAsNonRoot: false
             runAsUser: 0
+        # Upstream requires a regular, owner-only (0600) key file, which a
+        # Secret volume cannot provide, so copy it onto the state volume.
+        - name: copy-protect-api-key
+          image: ghcr.io/invertedorigin/local-aikey:63551dc0fd37
+          command:
+            - /bin/sh
+            - -ec
+            - |-
+              mkdir -p -m 700 /state/protect
+              install -m 600 /secrets/api-key /state/protect/api-key
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+            runAsGroup: 10001
+            runAsNonRoot: true
+            runAsUser: 10001
+          volumeMounts:
+            - mountPath: /state
+              name: state
+            - mountPath: /secrets
+              name: protect-api-key
+              readOnly: true
       containers:
         - name: main
           image: ghcr.io/invertedorigin/local-aikey:63551dc0fd37
@@ -119,6 +144,9 @@ spec:
         - name: state
           persistentVolumeClaim:
             claimName: local-aikey-state
+        - name: protect-api-key
+          secret:
+            secretName: protect-api-key
         - name: tmp
           emptyDir:
             medium: Memory
