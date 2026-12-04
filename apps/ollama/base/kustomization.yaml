@@ -73,7 +73,7 @@ helmCharts:
         enabled: false
       models:
         pull:
-          # Vision model for the UniFi Protect AI Key (apps/unifi-protect-ai).
+          # Vision model for Keystone event descriptions (apps/keystone).
           - qwen2.5vl:3b
     ingress:
       enabled: true

@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: keystone
+data:
+  # UniFi Protect console. Controller traffic is routed out of the macvlan
+  # interface so Protect sees Keystone's own LAN address.
+  CONTROLLER_IP: "10.0.1.1"
+  # Full Keystone config (KEYSTONE_* environment variables override it).
+  # Reference: https://github.com/seeARMS/keystone/blob/v0.1.7/config.example.yaml
+  config.yaml: |
+    state_dir: /data/state
+    log_level: INFO
+
+    controller:
+      host: 10.0.1.1
+      control_profile: device-service
+      auto_pin_tls: true
+
+    device:
+      hostname: keystone
+      mgmt_port: 8080
+      discovery_enabled: true
+      sync_postgres_password: true
+
+    aiport:
+      enabled: false
+
+    vision:
+      provider: ollama
+      base_url: http://ollama.ollama.svc.cluster.local:11434
+      model: qwen2.5vl:3b
+      keep_alive: 24h
+      # CPU-only Ollama: one caption with three frames can take a minute.
+      timeout_seconds: 180
+      frame_layout: hybrid
+      max_concurrency: 1
+
+    acceleration:
+      enabled: false
+
+    embeddings:
+      enabled: true
+      backend: clip
+      quantization: fp32
+      lazy_text_model: true
+      retroactive_processing: false
+
+    faces:
+      enabled: false
+    enhance:
+      enabled: false
+    stt:
+      enabled: false
+    lpr:
+      enabled: false
+
+    web:
+      enabled: true
+      # Unauthenticated dashboard: loopback only, reach it with kubectl port-forward.
+      bind_host: 127.0.0.1
+      port: 8088

@@ -1,0 +1,13 @@
+# /data holds the adopted identity, downloaded models (~1.6 GB) and the
+# Find Anything PostgreSQL cluster.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: keystone-data
+spec:
+  storageClassName: ceph-rbd
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi

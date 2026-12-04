@@ -1,0 +1,18 @@
+apiVersion: volsync.backube/v1alpha1
+kind: ReplicationSource
+metadata:
+  name: keystone-backup
+spec:
+  sourcePVC: keystone-data
+  trigger:
+    schedule: "0 0 * * *"
+  restic:
+    pruneIntervalDays: 14
+    repository: volsync-secret
+    retain:
+      daily: 7
+      weekly: 4
+      monthly: 3
+    copyMethod: Snapshot
+    storageClassName: ceph-rbd
+    volumeSnapshotClassName: ceph-rbd-snapshot

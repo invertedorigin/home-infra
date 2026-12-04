@@ -1,15 +1,14 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
-# Ollama only, for in-cluster clients such as apps/unifi-protect-ai.
+# Ollama only, for in-cluster clients such as apps/keystone.
 # Open WebUI and the unauthenticated ingresses stay off; use the disabled
 # overlay's full base if they are wanted again.
 resources:
 - ../../base
 
 patches:
-# apps/unifi-protect-ai calls Ollama by IP: upstream refuses DNS names that
-# resolve to private addresses. Pin the Service IP so it survives recreation.
+# Stable Service IP for clients that address Ollama by IP.
 - patch: |-
     apiVersion: v1
     kind: Service
