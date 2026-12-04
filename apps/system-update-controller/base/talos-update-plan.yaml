@@ -6,7 +6,7 @@ metadata:
   namespace: system-upgrade
 spec:
   # renovate: datasource=github-releases depName=siderolabs/talos
-  version: v1.14.6
+  version: v1.14.7
   serviceAccountName: system-upgrade
   secrets:
     - name: talos
