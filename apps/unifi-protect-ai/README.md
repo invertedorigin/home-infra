@@ -38,7 +38,7 @@ kubectl -n unifi-protect-ai exec -it "$POD" -- local-aikey setup \
   --protect-version PROTECT_VERSION --control-profile device-service \
   --controller-fingerprint VERIFIED_SHA256 \
   --provider ollama --model qwen2.5vl:3b \
-  --base-url http://ollama.ollama.svc.cluster.local:11434 \
+  --base-url http://10.245.74.147:11434 \
   --allow-remote --allow-insecure-http \
   --worker-timeout-seconds 300 --caption-timeout-seconds 240 --max-images 1 \
   --ffmpeg-path /usr/bin/ffmpeg --request-mp4-exports --linux-discovery
