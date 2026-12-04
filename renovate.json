@@ -97,7 +97,6 @@
         "patch"
       ],
       "matchManagers": [
-        "docker",
         "helm-values",
         "custom.regex",
         "kustomize",
