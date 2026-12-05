@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: main
+    app.kubernetes.io/instance: network-optimizer
+    app.kubernetes.io/name: network-optimizer
+  name: network-optimizer
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: main
+      app.kubernetes.io/instance: network-optimizer
+      app.kubernetes.io/name: network-optimizer
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: main
+        app.kubernetes.io/instance: network-optimizer
+        app.kubernetes.io/name: network-optimizer
+      annotations:
+        # Give the optimizer direct LAN reachability for UniFi APIs, SNMP, and
+        # device SSH while keeping its web UI on the cluster network.
+        k8s.v1.cni.cncf.io/networks: |-
+          [
+            {
+              "name": "macvlan-conf-dhcp-sbr",
+              "namespace": "kube-system",
+              "mac": "2e:c1:8d:48:f4:77"
+            }
+          ]
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        fsGroup: 1654
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+      - name: main
+        image: ghcr.io/ozark-connect/network-optimizer:latest
+        env:
+        - name: TZ
+          value: America/Denver
+        - name: BIND_LOCALHOST_ONLY
+          value: "false"
+        - name: REVERSE_PROXIED_HOST_NAME
+          value: network-optimizer.invertedorigin.com
+        - name: TRUSTED_PROXIES
+          value: 10.244.0.0/16
+        - name: OPENSPEEDTEST_HOST
+          value: speedtest.invertedorigin.com
+        - name: OPENSPEEDTEST_HTTPS
+          value: "true"
+        - name: OPENSPEEDTEST_HTTPS_PORT
+          value: "443"
+        - name: Iperf3Server__Enabled
+          value: "false"
+        - name: Logging__LogLevel__Default
+          value: Information
+        - name: Logging__LogLevel__NetworkOptimizer
+          value: Information
+        ports:
+        - containerPort: 8042
+          name: http
+          protocol: TCP
+        - containerPort: 8043
+          name: agent-tunnel
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /api/health
+            port: http
+          failureThreshold: 30
+          periodSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: http
+          periodSeconds: 10
+          timeoutSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: http
+          periodSeconds: 30
+          timeoutSeconds: 5
+          failureThreshold: 3
+        resources:
+          requests:
+            cpu: 250m
+            memory: 1Gi
+          limits:
+            memory: 4Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+            add:
+            - NET_RAW
+        volumeMounts:
+        - mountPath: /app/data
+          name: data
+        - mountPath: /app/logs
+          name: data
+          subPath: logs
+        - mountPath: /app/ssh-keys
+          name: data
+          subPath: ssh-keys
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: network-optimizer-data

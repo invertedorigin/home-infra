@@ -1,0 +1,60 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: speedtest
+    app.kubernetes.io/instance: network-optimizer
+    app.kubernetes.io/name: network-optimizer
+  name: network-optimizer-speedtest
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: speedtest
+      app.kubernetes.io/instance: network-optimizer
+      app.kubernetes.io/name: network-optimizer
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: speedtest
+        app.kubernetes.io/instance: network-optimizer
+        app.kubernetes.io/name: network-optimizer
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: speedtest
+        image: ghcr.io/ozark-connect/speedtest:latest
+        env:
+        - name: TZ
+          value: America/Denver
+        - name: OPENSPEEDTEST_PORT
+          value: "3005"
+        - name: OPENSPEEDTEST_HOST
+          value: speedtest.invertedorigin.com
+        - name: OPENSPEEDTEST_HTTPS
+          value: "true"
+        - name: OPENSPEEDTEST_HTTPS_PORT
+          value: "443"
+        - name: REVERSE_PROXIED_HOST_NAME
+          value: network-optimizer.invertedorigin.com
+        - name: TRUSTED_PROXIES
+          value: 10.244.0.0/16
+        ports:
+        - containerPort: 3000
+          name: http
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
