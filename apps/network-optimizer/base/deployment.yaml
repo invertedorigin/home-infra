@@ -101,8 +101,12 @@ spec:
           capabilities:
             drop:
             - ALL
+            # entrypoint chowns data dirs, then drops to the app user via gosu.
             add:
+            - CHOWN
             - NET_RAW
+            - SETGID
+            - SETUID
         volumeMounts:
         - mountPath: /app/data
           name: data

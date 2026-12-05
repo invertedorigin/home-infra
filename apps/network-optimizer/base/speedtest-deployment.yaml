@@ -58,3 +58,8 @@ spec:
           capabilities:
             drop:
             - ALL
+            # nginx master chowns its cache dirs and drops to the nginx user.
+            add:
+            - CHOWN
+            - SETGID
+            - SETUID
