@@ -71,7 +71,7 @@ spec:
             runAsUser: 0
       containers:
         - name: main
-          image: ghcr.io/seearms/keystone-aio:0.1.8@sha256:add4670a896bdf326b2feb198be48cd756dfcb7fae68bc97f8b062549982c136
+          image: ghcr.io/seearms/keystone-aio:0.1.9@sha256:29629c0323f44d3ee878fb017c6c0029a37fe4d75a5f0f66dd25096c7e291114
           env:
             - name: TZ
               value: America/Denver
