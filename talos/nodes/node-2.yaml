@@ -1,4 +1,4 @@
-# node-2: Talos 1.14.1 control plane overrides
+# node-2: Talos 1.14 control plane overrides
 cluster:
   etcd:
     advertisedSubnets:

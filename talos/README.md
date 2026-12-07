@@ -1,9 +1,11 @@
 # Talos configuration
 
 Each file in `nodes/` contains the complete set of configuration overrides
-for one machine, using Talos 1.14's multi-document format. The task targets
-Talos 1.14.1 for base generation and validates every patched node config.
-The factory installer image is pinned to v1.14.1 as well.
+for one machine, using Talos 1.14's multi-document format. The task generates
+base configs for `talosVersion` in `.taskfiles/talos/Tasks.yaml` and validates
+every patched node config. The factory installer image uses the same
+`talosVersion`, so Renovate keeps both in step with the system-upgrade-controller
+Talos plan.
 
 `secrets.yaml.tmpl` maps the existing Doppler values into a native Talos
 secrets bundle. The Talos task renders it in a private temporary directory,

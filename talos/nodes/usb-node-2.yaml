@@ -1,4 +1,4 @@
-# usb-node-2: Talos 1.14.1 worker overrides
+# usb-node-2: Talos 1.14 worker overrides
 apiVersion: v1alpha1
 kind: UnattendedInstallConfig
 provisioning:
