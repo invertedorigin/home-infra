@@ -28,7 +28,7 @@ spec:
       - env:
         - name: TZ
           value: America/Denver
-        image: ghcr.io/anomalyco/opencode:latest
+        image: ghcr.io/anomalyco/opencode:latest@sha256:de0dcdfb45b47080f9c01770cdd1c7af514cc2fb3dcd6cc3253b792fadb92dfa
         name: opencode
         command: ["opencode"]
         args: ["web", "--hostname", "0.0.0.0", "--port", "4096"]

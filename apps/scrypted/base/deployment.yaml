@@ -38,7 +38,7 @@ spec:
       - env:
         - name: TZ
           value: America/Chicago
-        image: koush/scrypted:latest@sha256:e78b4fcecdd6c61acaaf22b50ccef303c738da58cc0be57afdb116521df52296
+        image: koush/scrypted:v0.150.0-noble-full@sha256:230d79ced6f2e850fe30f2153d44e1bf58ac387576c1d103c50ed5aac83de258
         name: main
         resources:
           requests:
@@ -86,7 +86,7 @@ spec:
     spec:
       initContainers:
         - name: init-config
-          image: busybox
+          image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
           command: ["/bin/sh", "-c", "cp /config/onvif-config-guest.yaml /mnt/onvif-config.yaml"]
           volumeMounts:
             - name: config-volume

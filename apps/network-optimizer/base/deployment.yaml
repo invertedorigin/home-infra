@@ -42,7 +42,7 @@ spec:
         fsGroupChangePolicy: OnRootMismatch
       containers:
       - name: main
-        image: ghcr.io/ozark-connect/network-optimizer:latest
+        image: ghcr.io/ozark-connect/network-optimizer:2.11.7@sha256:fc67447b6041a2cd6c51e6a437933056e0be0c1040a70c84d92c67fabab51376
         env:
         - name: TZ
           value: America/Denver
