@@ -71,6 +71,31 @@
       "depNameTemplate": "chatgpt",
       "datasourceTemplate": "custom.chatgpt-desktop",
       "versioningTemplate": "deb"
+    },
+    {
+      "customType": "regex",
+      "description": "Pin TeslaMate Grafana dashboards to the TeslaMate release tag",
+      "managerFilePatterns": [
+        "/^apps/monitoring/base/kustomization\\.yaml$/"
+      ],
+      "matchStrings": [
+        "raw\\.githubusercontent\\.com/teslamate-org/teslamate/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/"
+      ],
+      "depNameTemplate": "teslamate-org/teslamate",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "description": "Pin TeslaMate custom Grafana dashboards to a release tag",
+      "managerFilePatterns": [
+        "/^apps/monitoring/base/kustomization\\.yaml$/"
+      ],
+      "matchStrings": [
+        "raw\\.githubusercontent\\.com/jheredianet/Teslamate-CustomGrafanaDashboards/(?<currentValue>v\\d+\\.\\d+\\.\\d+)/"
+      ],
+      "depNameTemplate": "jheredianet/Teslamate-CustomGrafanaDashboards",
+      "datasourceTemplate": "github-releases",
+      "versioningTemplate": "loose"
     }
   ],
   "packageRules": [
@@ -274,6 +299,14 @@
       "automerge": true,
       "automergeType": "pr",
       "ignoreTests": false
+    },
+    {
+      "description": "Update TeslaMate and its Grafana dashboards together",
+      "groupName": "TeslaMate",
+      "matchPackageNames": [
+        "teslamate/teslamate",
+        "teslamate-org/teslamate"
+      ]
     },
     {
       "description": "Temporarily disable all Renovate automerge",
