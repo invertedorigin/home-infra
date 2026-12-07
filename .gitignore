@@ -21,3 +21,5 @@ kubernetes/oldapps/**
 .DS_Store
 .AppleDouble
 .LSOverride
+# cluster-viewer kubeconfig output
+*.kubeconfig

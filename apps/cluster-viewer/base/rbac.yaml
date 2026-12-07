@@ -1,0 +1,99 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: cluster-viewer
+  namespace: cluster-viewer
+automountServiceAccountToken: false
+---
+# Long-lived token for an off-cluster kubeconfig. The token controller fills in
+# `token` and `ca.crt`; the service account itself cannot read this Secret.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: cluster-viewer-token
+  namespace: cluster-viewer
+  annotations:
+    kubernetes.io/service-account.name: cluster-viewer
+type: kubernetes.io/service-account-token
+---
+# Kubernetes' built-in `view` role: read-only access to namespaced workloads,
+# pod logs and anything aggregated into it. Excludes Secrets, exec,
+# port-forward, proxy and RBAC Roles/RoleBindings.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cluster-viewer-view
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: view
+subjects:
+- kind: ServiceAccount
+  name: cluster-viewer
+  namespace: cluster-viewer
+---
+# Read-only additions that `view` leaves out: cluster-scoped resources and the
+# custom resource groups used in this repo. The core API group is listed
+# resource by resource so Secrets are never matched by a wildcard.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: cluster-viewer-extra
+rules:
+- apiGroups: [""]
+  resources:
+  - componentstatuses
+  - nodes
+  - nodes/status
+  - persistentvolumes
+  verbs: [get, list, watch]
+- apiGroups:
+  - admissionregistration.k8s.io
+  - apiextensions.k8s.io
+  - apiregistration.k8s.io
+  - certificates.k8s.io
+  - coordination.k8s.io
+  - flowcontrol.apiserver.k8s.io
+  - metrics.k8s.io
+  - node.k8s.io
+  - rbac.authorization.k8s.io
+  - scheduling.k8s.io
+  - storage.k8s.io
+  - snapshot.storage.k8s.io
+  - networking.k8s.io
+  - gateway.networking.k8s.io
+  - argoproj.io
+  - barmancloud.cnpg.io
+  - ceph.rook.io
+  - objectbucket.io
+  - cert-manager.io
+  - acme.cert-manager.io
+  - cilium.io
+  - external-secrets.io
+  - generators.external-secrets.io
+  - externaldns.k8s.io
+  - k8s.cni.cncf.io
+  - monitoring.coreos.com
+  - operator.victoriametrics.com
+  - nfd.k8s-sigs.io
+  - postgresql.cnpg.io
+  - tailscale.com
+  - talos.dev
+  - upgrade.cattle.io
+  - volsync.backube
+  - aquasecurity.github.io
+  resources: ["*"]
+  verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: cluster-viewer-extra
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-viewer-extra
+subjects:
+- kind: ServiceAccount
+  name: cluster-viewer
+  namespace: cluster-viewer
