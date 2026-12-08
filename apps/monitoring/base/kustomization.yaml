@@ -318,91 +318,91 @@ helmCharts:
     dashboards:
       teslamate:
         battery-health:
-          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v1.27.4/grafana/dashboards/battery-health.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/battery-health.json
         charge-level:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/charge-level.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/charge-level.json
           # datasource: TeslaMate
         charges:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/charges.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/charges.json
           # datasource: TeslaMate
         charging-stats:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/charging-stats.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/charging-stats.json
           # datasource: TeslaMate
         drive-stats:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/drive-stats.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/drive-stats.json
           # datasource: TeslaMate
         drives:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/drives.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/drives.json
           # datasource: TeslaMate
         efficiency:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/efficiency.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/efficiency.json
           # datasource: TeslaMate
         locations:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/locations.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/locations.json
           # datasource: TeslaMate
         mileage:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/mileage.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/mileage.json
           # datasource: TeslaMate
         overview:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/overview.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/overview.json
           # datasource: TeslaMate
         projected-range:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/projected-range.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/projected-range.json
           # datasource: TeslaMate
         states:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/states.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/states.json
           # datasource: TeslaMate
         statistics:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/statistics.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/statistics.json
           # datasource: TeslaMate
         timeline:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/timeline.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/timeline.json
           # datasource: TeslaMate
         trip:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/trip.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/trip.json
           # datasource: TeslaMate
         updates:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/updates.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/updates.json
           datasource: TeslaMate
         vampire-drain:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/vampire-drain.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/vampire-drain.json
           # datasource: TeslaMate
         visited:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/visited.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/visited.json
           # datasource: TeslaMate
         charge-details:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/internal/charge-details.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/internal/charge-details.json
         drive-details:
-          url: https://raw.githubusercontent.com/adriankumpf/teslamate/master/grafana/dashboards/internal/drive-details.json
+          url: https://raw.githubusercontent.com/teslamate-org/teslamate/v4.5.0/grafana/dashboards/internal/drive-details.json
       teslamate-custom:
         amortization-tracker:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/AmortizationTracker.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/AmortizationTracker.json
         charging-costs-stats:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/ChargingCostsStats.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/ChargingCostsStats.json
         charging-curve-stats:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/ChargingCurveStats.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/ChargingCurveStats.json
         continuous-trips:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/ContinuousTrips.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/ContinuousTrips.json
         current-charge-view:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/CurrentChargeView.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/CurrentChargeView.json
         current-drive-view:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/CurrentDriveView.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/CurrentDriveView.json
         current-state:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/CurrentState.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/CurrentState.json
         dc-charging-curves-by-carrier:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/DCChargingCurvesByCarrier.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/DCChargingCurvesByCarrier.json
         incomplete-data:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/IncompleteData.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/IncompleteData.json
         mileage-stats:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/MileageStats.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/MileageStats.json
         range-degradation:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/RangeDegradation.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/RangeDegradation.json
         speed-rates:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/SpeedRates.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/SpeedRates.json
         speed-temperature:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/SpeedTemperature.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/SpeedTemperature.json
         tracking-drives:
-          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/refs/heads/main/dashboards/TrackingDrives.json
+          url: https://raw.githubusercontent.com/jheredianet/Teslamate-CustomGrafanaDashboards/v2026.10.15/dashboards/TrackingDrives.json
     sidecar:
       datasources:
         enabled: true
