@@ -76,7 +76,7 @@ spec:
       hostname: rtl433
       containers:
         - name: rtl433
-          image: hertzg/rtl_433:latest
+          image: hertzg/rtl_433:25.12@sha256:d1857486890c94fe55f31cba1ebf148936d55bbe651c452a43ad69f04486ed37
           args:
             - "-c"
             - "/etc/rtl_433/rtl433.conf"
