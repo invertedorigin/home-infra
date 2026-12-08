@@ -57,7 +57,7 @@ spec:
               value: ChatGPT Codex
             - name: TZ
               value: America/Denver
-          image: lscr.io/linuxserver/webtop:ubuntu-xfce@sha256:fdb7f992a7b755fd9d41181f3a4c7d2da277b124c36f94f3553b753c0c8572ce
+          image: lscr.io/linuxserver/webtop:ubuntu-xfce@sha256:0525c88f16b68821d3f74d0550424856b97492633eb46b03bbebe116e4147282
           livenessProbe:
             exec:
               command:
