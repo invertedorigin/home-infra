@@ -11,8 +11,6 @@ vars:
   schematicID: 4d2f14467f85468b6b5ff0ba1747f7f0bcb97d351d516db0197885247093d6fd
   # renovate: datasource=github-releases depName=siderolabs/talos
   talosVersion: v1.14.7
-  # Keep the factory installer image aligned with the running Talos version.
-  installerVersion: v1.14.1
   # renovate: datasource=github-releases depName=kubernetes/kubernetes
   kubernetesVersion: v1.37.3
 
@@ -41,7 +39,7 @@ tasks:
           --with-secrets "$work_dir/secrets.yaml" \
           --talos-version {{.talosVersion}} \
           --kubernetes-version {{trimPrefix "v" .kubernetesVersion}} \
-          --install-image factory.talos.dev/installer/{{.schematicID}}:{{.installerVersion}} \
+          --install-image factory.talos.dev/installer/{{.schematicID}}:{{.talosVersion}} \
           --with-docs=false \
           --with-examples=false \
           --output "$work_dir/generated"

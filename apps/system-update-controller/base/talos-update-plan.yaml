@@ -37,7 +37,7 @@ spec:
       #     # renovate: datasource=github-releases depName=siderolabs/talos
       #     - v1.11.5
   prepare: &prepare
-    image: ghcr.io/siderolabs/talosctl
+    image: ghcr.io/siderolabs/talosctl:v1.14.7
     envs:
       - name: NODE_IP
         valueFrom:
