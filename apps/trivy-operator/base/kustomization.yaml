@@ -23,7 +23,7 @@ patches:
 helmCharts:
 - name: trivy-operator
   repo: https://aquasecurity.github.io/helm-charts/
-  version: 0.38.1
+  version: 0.39.0
   releaseName: trivy-operator
   namespace: trivy-system
   includeCRDs: true
