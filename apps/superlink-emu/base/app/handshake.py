@@ -58,34 +58,52 @@ def session_key(shared: bytes, ctl_pub: bytes, bridge_pub: bytes, bridge_id: str
 
 
 class BridgeHandshake:
+    """Bridge side. The salt mixes in Protect's *console* anonymousDeviceId, which only
+    arrives with `authorize` (as clientID), so the session key is derived there. Protect's
+    own secret (sealed with the same key) tells us which candidate id is right."""
+
     def __init__(self, bridge_id: str, anon_id: str, server_cert_der: bytes) -> None:
         self.bridge_id = bridge_id
-        self.anon_id = anon_id
+        self.anon_id = anon_id  # fallback candidate: the link station's own id
         self.cert_der = server_cert_der
-        self._priv: X25519PrivateKey | None = None
+        self._shared = self._ctl_pub = self._bridge_pub = b""
         self.key: bytes | None = None
+        self.verified = False
 
     def key_exchange(self, ctl_pub_hex: str) -> str:
-        self._priv = X25519PrivateKey.generate()
-        ctl_pub = bytes.fromhex(ctl_pub_hex)
-        bridge_pub = self._priv.public_key().public_bytes_raw()
-        shared = self._priv.exchange(X25519PublicKey.from_public_bytes(ctl_pub))
-        self.key = session_key(shared, ctl_pub, bridge_pub, self.bridge_id, self.anon_id)
-        return bridge_pub.hex()
+        priv = X25519PrivateKey.generate()
+        self._ctl_pub = bytes.fromhex(ctl_pub_hex)
+        self._bridge_pub = priv.public_key().public_bytes_raw()
+        self._shared = priv.exchange(X25519PublicKey.from_public_bytes(self._ctl_pub))
+        self.key = None
+        return self._bridge_pub.hex()
 
-    def authorize_secret(self) -> str:
-        if self.key is None:
+    def _key_for(self, anon: str) -> bytes:
+        return session_key(self._shared, self._ctl_pub, self._bridge_pub, self.bridge_id, anon)
+
+    def authorize(self, client_id: str, client_secret_b64: str) -> str:
+        """Derive the session key and return the response secret."""
+        if not self._shared:
             raise RuntimeError("authorize before keyExchange")
+        candidates = [c for c in (client_id, self.anon_id) if c]
+        self.key, self.verified = None, False
+        for anon in candidates:
+            k = self._key_for(anon)
+            if _opens(k, client_secret_b64):
+                self.key, self.verified = k, True
+                break
+        if self.key is None:
+            self.key = self._key_for(candidates[0])
         box = nacl.secret.SecretBox(self.key)
         sealed = box.encrypt(hashlib.sha256(self.cert_der).digest(), AUTHORIZE_RESPONSE_NONCE)
         return base64.b64encode(sealed.ciphertext).decode()
 
-    def check_client_secret(self, secret_b64: str) -> bool:
-        """Optional: open Protect's secret (sha256 of its client cert); True if it decrypts."""
-        if self.key is None or not secret_b64:
-            return False
-        try:
-            nacl.secret.SecretBox(self.key).decrypt(base64.b64decode(secret_b64), HANDSHAKE_NONCE)
-            return True
-        except Exception:  # noqa: BLE001
-            return False
+
+def _opens(key: bytes, secret_b64: str) -> bool:
+    if not secret_b64:
+        return False
+    try:
+        nacl.secret.SecretBox(key).decrypt(base64.b64decode(secret_b64), HANDSHAKE_NONCE)
+        return True
+    except Exception:  # noqa: BLE001
+        return False

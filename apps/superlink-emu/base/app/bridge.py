@@ -131,9 +131,9 @@ class Bridge:
             elif action == "authorize":
                 assert self.hs is not None
                 self.client_id = body.get("clientID")
-                ok = self.hs.check_client_secret(body.get("secret", ""))
-                LOG.info("authorize from console %s (client secret %s)", self.client_id, "verified" if ok else "NOT verified")
-                result = {"secret": self.hs.authorize_secret()}
+                result = {"secret": self.hs.authorize(self.client_id or "", body.get("secret", ""))}
+                LOG.info("authorize from console %s (session key %s)", self.client_id,
+                         "verified" if self.hs.verified else "NOT verified")
                 self.authorized = True
             elif action == "discoveryStart":
                 self.discovering = True
