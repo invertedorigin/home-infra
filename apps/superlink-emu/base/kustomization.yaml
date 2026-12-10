@@ -1,0 +1,25 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: superlink-emu
+
+resources:
+- namespace.yaml
+- external-secret.yaml
+- pvc.yaml
+- deployment.yaml
+
+configMapGenerator:
+- name: superlink-emu-config
+  files:
+  - config.json
+- name: superlink-emu-app
+  files:
+  - app/__init__.py
+  - app/__main__.py
+  - app/bridge.py
+  - app/gateway.py
+  - app/homeassistant.py
+  - app/identity.py
+  - app/lora.py
+  - app/ucp4.py

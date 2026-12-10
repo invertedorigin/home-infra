@@ -1,0 +1,162 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: main
+    app.kubernetes.io/instance: superlink-emu
+    app.kubernetes.io/name: superlink-emu
+  name: superlink-emu
+spec:
+  # Never run two copies of an adopted gateway identity.
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: main
+      app.kubernetes.io/instance: superlink-emu
+      app.kubernetes.io/name: superlink-emu
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: main
+        app.kubernetes.io/instance: superlink-emu
+        app.kubernetes.io/name: superlink-emu
+      annotations:
+        # Fixed MAC so a UniFi DHCP reservation gives the gateway a stable LAN IP.
+        # Protect dials https://<ip>:443 (adoption) and wss://<ip>:8571 (LoRa bridge).
+        k8s.v1.cni.cncf.io/networks: |-
+          [
+            {
+              "name": "macvlan-conf-dhcp-sbr",
+              "namespace": "kube-system",
+              "mac": "6e:e0:ec:5f:3b:67"
+            }
+          ]
+    spec:
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      initContainers:
+        - name: route-controller-via-lan
+          image: busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+          command:
+            - /bin/sh
+            - -ec
+            - |-
+              for _ in $(seq 1 30); do
+                ip -4 addr show dev net1 | grep -q inet && break
+                sleep 1
+              done
+              ip -4 addr show dev net1 | grep inet
+              ip route replace "${CONTROLLER_IP}/32" dev net1
+              ip route get "${CONTROLLER_IP}"
+          env:
+            - name: CONTROLLER_IP
+              value: 10.0.1.1
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+                - NET_ADMIN
+              drop:
+                - ALL
+            runAsNonRoot: false
+            runAsUser: 0
+        - name: install-deps
+          image: python:3.14.8-slim-trixie@sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a
+          command:
+            - pip
+            - install
+            - --no-cache-dir
+            - --disable-pip-version-check
+            - --target=/deps
+            - aiohttp==3.14.5
+            - cryptography==51.0.1
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+          volumeMounts:
+            - mountPath: /deps
+              name: deps
+      containers:
+        - name: main
+          image: python:3.14.8-slim-trixie@sha256:fbecd461fc72d21b2143c6eaba25143738079154a6d0ea3da3aec724f50eed4a
+          command:
+            - python
+            - -m
+            - superlink_emu
+          env:
+            - name: TZ
+              value: America/Denver
+            - name: PYTHONPATH
+              value: /deps:/opt
+            - name: PYTHONUNBUFFERED
+              value: "1"
+            - name: SUPERLINK_CONFIG
+              value: /etc/superlink-emu/config.json
+            - name: SUPERLINK_STATE_DIR
+              value: /data
+            - name: HA_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: superlink-emu
+                  key: HA_TOKEN
+                  # Optional so the gateway can adopt before the HA token exists.
+                  optional: true
+          ports:
+            - containerPort: 443
+              name: mgmt
+              protocol: TCP
+            - containerPort: 8571
+              name: lora-bridge
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 20m
+              memory: 64Mi
+            limits:
+              memory: 256Mi
+          # Binds :443 on the macvlan address, so it needs NET_BIND_SERVICE.
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              add:
+                - NET_BIND_SERVICE
+              drop:
+                - ALL
+            runAsNonRoot: false
+            runAsUser: 0
+          volumeMounts:
+            - mountPath: /data
+              name: data
+            - mountPath: /etc/superlink-emu
+              name: config
+              readOnly: true
+            - mountPath: /opt/superlink_emu
+              name: app
+              readOnly: true
+            - mountPath: /deps
+              name: deps
+              readOnly: true
+      terminationGracePeriodSeconds: 10
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: superlink-emu-data
+        - name: config
+          configMap:
+            name: superlink-emu-config
+        - name: app
+          configMap:
+            name: superlink-emu-app
+        - name: deps
+          emptyDir: {}
