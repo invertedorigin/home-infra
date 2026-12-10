@@ -19,6 +19,7 @@ configMapGenerator:
   - app/__main__.py
   - app/bridge.py
   - app/gateway.py
+  - app/handshake.py
   - app/homeassistant.py
   - app/identity.py
   - app/lora.py

@@ -3,7 +3,7 @@
     "mac": "6e:e0:ec:5f:3b:67",
     "controller": "10.0.1.1",
     "model_sysid": "0xaeaa",
-    "firmware": "9.9.9"
+    "firmware": "1.11.0"
   },
   "homeassistant": {
     "url": "ws://homeassistant.homeassistant.svc.cluster.local:8123/api/websocket",

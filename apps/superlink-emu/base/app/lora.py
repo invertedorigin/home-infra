@@ -73,9 +73,10 @@ SUPPORTED_MESSAGES = [
     Msg.DEVICE_INFO_REPORT, Msg.PROPERTY_REQUEST, Msg.PROPERTY_REPORT, Msg.PROPERTY_SET,
 ]
 
-# Report a high firmware version so Protect never offers a sensor firmware update.
-FW_VERSION = (9, 9, 9)
-FW_BUILD = 0x99999999
+# Report the current USL-Entry release (fw-update.ui.com, ST50H): Protect "reverts"
+# devices that claim a version newer than the latest release.
+FW_VERSION = (1, 2, 0)
+FW_BUILD = 0x00000000
 
 
 def x25519_pub() -> bytes:
