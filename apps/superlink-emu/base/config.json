@@ -1,0 +1,18 @@
+{
+  "gateway": {
+    "mac": "6e:e0:ec:5f:3b:67",
+    "controller": "10.0.1.1",
+    "model_sysid": "0xaeaa",
+    "firmware": "9.9.9"
+  },
+  "homeassistant": {
+    "url": "ws://homeassistant.homeassistant.svc.cluster.local:8123/api/websocket",
+    "token_env": "HA_TOKEN"
+  },
+  "beacon_seconds": 60,
+  "sensors": [
+    {"name": "Front Door", "door": "binary_sensor.front_door", "battery": "sensor.front_battery"},
+    {"name": "Patio Door", "door": "binary_sensor.patio_door", "battery": "sensor.patio_battery"},
+    {"name": "Garage Door", "door": "binary_sensor.aqara_door_and_window_sensor_p2_door_2", "battery": "sensor.aqara_door_and_window_sensor_p2_battery_2"}
+  ]
+}

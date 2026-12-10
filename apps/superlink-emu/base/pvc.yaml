@@ -1,0 +1,13 @@
+# /data holds the adopted identity: device cert/key (Protect pins its fingerprint),
+# gateway/bridge ids and per-sensor adoption state. Losing it means re-adopting.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: superlink-emu-data
+spec:
+  storageClassName: ceph-rbd
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
