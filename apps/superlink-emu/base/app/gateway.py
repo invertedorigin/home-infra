@@ -206,6 +206,8 @@ class Gateway:
     async def _on_message(self, ws: aiohttp.ClientWebSocketResponse, msg: dict[str, Any]) -> None:
         fn = msg.get("functionName", "")
         LOG.info("avclient <- %s (responseExpected=%s)", fn, msg.get("responseExpected"))
+        if fn not in ("ubnt_avclient_hello", "ubnt_avclient_paramAgreement", "ubnt_avclient_timeSync"):
+            LOG.debug("avclient payload %s: %s", fn, json.dumps(msg.get("payload"))[:2000])
         if not msg.get("responseExpected"):
             return
         payload: dict[str, Any] = {}

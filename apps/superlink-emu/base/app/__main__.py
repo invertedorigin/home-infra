@@ -81,11 +81,15 @@ async def main_async(args: argparse.Namespace) -> None:
         ip=ip,
         controller=controller,
         model_sysid=gcfg.get("model_sysid", "0xaeaa"),
-        firmware=gcfg.get("firmware", "9.9.9"),
+        firmware=gcfg.get("firmware", "1.11.0"),
         control_port=int(gcfg.get("control_port", 7442)),
         ws_path=gcfg.get("ws_path", "/camera/1.0/ws"),
     )
-    bridge = Bridge(state, sensors, beacon_s=float(cfg.get("beacon_seconds", 60)))
+    cert_path, _ = state.ensure_cert(gateway.cn)
+    from cryptography import x509
+    from cryptography.hazmat.primitives.serialization import Encoding
+    cert_der = x509.load_pem_x509_certificate(cert_path.read_bytes()).public_bytes(Encoding.DER)
+    bridge = Bridge(state, sensors, cert_der, beacon_s=float(cfg.get("beacon_seconds", 60)))
     bridge.on_sensor_changed = lambda s: persist(state, s)
 
     LOG.info(

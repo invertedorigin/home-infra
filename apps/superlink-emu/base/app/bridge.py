@@ -10,15 +10,20 @@ from aiohttp import WSMsgType, web
 
 from . import ucp4
 from .identity import State, colon_mac, norm_mac
-from .lora import EntrySensor, USL_ENTRY_US_SYSID, x25519_pub
+from .handshake import BridgeHandshake
+from .lora import EntrySensor, USL_ENTRY_US_SYSID
 
 LOG = logging.getLogger(__name__)
 SIGNAL = {"rssi": -62, "snr": 9}
 
 
 class Bridge:
-    def __init__(self, state: State, sensors: dict[str, EntrySensor], beacon_s: float = 60.0) -> None:
+    def __init__(
+        self, state: State, sensors: dict[str, EntrySensor], cert_der: bytes, beacon_s: float = 60.0
+    ) -> None:
         self.state = state
+        self.cert_der = cert_der
+        self.hs: BridgeHandshake | None = None
         self.sensors = sensors  # keyed by normalised mac
         self.beacon_s = beacon_s
         self.ws: web.WebSocketResponse | None = None
@@ -83,6 +88,8 @@ class Bridge:
         if self.ws is not None and not self.ws.closed:
             await self.ws.close()
         self.ws, self.authorized, self.added = ws, False, set()
+        gw = self.state.gateway
+        self.hs = BridgeHandshake(gw["bridge_id"], gw["anon_id"], self.cert_der)
         try:
             async for frame in ws:
                 if frame.type == WSMsgType.BINARY:
@@ -119,10 +126,14 @@ class Bridge:
             if action == "bridgeInfoGet":
                 result = {"id": self.state.gateway["bridge_id"], "version": "9.9.9", "type": "lora"}
             elif action == "keyExchange":
-                result = {"key": x25519_pub().hex().upper()}
+                assert self.hs is not None
+                result = {"key": self.hs.key_exchange(body["key"])}
             elif action == "authorize":
-                # Protect sends clientID (its anonymousDeviceId) + a secretbox proof. Accept.
+                assert self.hs is not None
                 self.client_id = body.get("clientID")
+                ok = self.hs.check_client_secret(body.get("secret", ""))
+                LOG.info("authorize from console %s (client secret %s)", self.client_id, "verified" if ok else "NOT verified")
+                result = {"secret": self.hs.authorize_secret()}
                 self.authorized = True
             elif action == "discoveryStart":
                 self.discovering = True

@@ -23,6 +23,10 @@ Python image; dependencies are pip-installed by an init container at startup.
 - **LoRa bridge**: once adopted, Protect connects to `wss://<ip>:8571` (UCP4) and runs
   `bridgeInfoGet` / `keyExchange` / `authorize` / `discoveryStart`. The emulator answers,
   then beacons a `discoveryResult` per virtual sensor (sysid 44692 = USL-Entry-US).
+  Since Protect 7.4 the `authorize` response must carry `secretbox(sha256(bridge cert), nonce+1, K)`
+  where K is the X25519/BLAKE2b session key (see `app/handshake.py`).
+- **Firmware**: report the current releases (gateway 1.11.0, USL-Entry 1.2.0). A version newer
+  than the latest release makes Protect push a firmware "revert".
 - **Sensors**: adopting a sensor in Protect runs the real LoRa app-layer exchange
   (`ADOPT_REQUEST` -> `ADOPT_RESPONSE`, `DEVICE_INFO`, property sync). Door changes are
   sent as `PROPERTY_REPORT` with `ENTRY_DETECTED` (property 15); battery comes from HA.
