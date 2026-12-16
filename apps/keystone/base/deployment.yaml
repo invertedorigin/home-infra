@@ -69,6 +69,42 @@ spec:
                 - ALL
             runAsNonRoot: false
             runAsUser: 0
+        # Protect 7.4.118+ refuses AI Keys whose MAC lacks a Ubiquiti OUI prefix.
+        # Installs adopted before Keystone 0.1.14 keep a locally generated MAC, so
+        # reset only the AI Key identity (device-state.json, device cert/key) when
+        # the persisted MAC is not Ubiquiti. Keystone then generates a Ubiquiti MAC
+        # on start and waits to be re-adopted. Models, faces, history, the search
+        # database and TLS pins are kept. A no-op once the MAC is Ubiquiti.
+        - name: reset-non-ubiquiti-mac
+          image: ghcr.io/seearms/keystone-aio:0.1.15@sha256:edbf17f703b77809537f9f45d45488aa58a0e6e2b95e86be643410b29763989c
+          command:
+            - python3
+            - -I
+            - -c
+            - |-
+              import json, pathlib, sys
+              from keystone.config import is_ubiquiti_mac
+              from keystone.cli import reset_adoption_state
+              state = pathlib.Path("/data/state")
+              f = state / "device-state.json"
+              if not f.is_file():
+                  sys.exit(print("no AI Key state yet; nothing to reset"))
+              mac = str(json.loads(f.read_text(encoding="utf-8")).get("mac") or "")
+              if not mac or is_ubiquiti_mac(mac):
+                  sys.exit(print(f"AI Key MAC {mac or '-'} is fine; no reset"))
+              removed = reset_adoption_state(state, target="aikey", clear_tls_pins=False)
+              print(f"AI Key MAC {mac} is not Ubiquiti; reset {[p.name for p in removed]}; re-adopt in Protect")
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            runAsNonRoot: true
+            runAsUser: 10001
+            runAsGroup: 10001
+          volumeMounts:
+            - mountPath: /data
+              name: data
       containers:
         - name: main
           image: ghcr.io/seearms/keystone-aio:0.1.15@sha256:edbf17f703b77809537f9f45d45488aa58a0e6e2b95e86be643410b29763989c
