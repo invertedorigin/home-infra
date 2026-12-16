@@ -25,8 +25,11 @@ Python image; dependencies are pip-installed by an init container at startup.
   then beacons a `discoveryResult` per virtual sensor (sysid 44692 = USL-Entry-US).
   Since Protect 7.4 the `authorize` response must carry `secretbox(sha256(bridge cert), nonce+1, K)`
   where K is the X25519/BLAKE2b session key (see `app/handshake.py`).
-- **Firmware**: report the current releases (gateway 1.11.0, USL-Entry 1.2.0). A version newer
+- **Firmware**: report the current releases (gateway 1.23.0, USL-Entry 1.2.0). A version newer
   than the latest release makes Protect push a firmware "revert".
+  An older one makes Protect send `UpdateFirmwareRequest` every ~10 min forever (the emulator
+  acks but never changes version). The logged request payload names the wanted `version=`;
+  bump `gateway.firmware` in `config.json` to it when Protect ships a new SuperLink release.
 - **Sensors**: adopting a sensor in Protect runs the real LoRa app-layer exchange
   (`ADOPT_REQUEST` -> `ADOPT_RESPONSE`, `DEVICE_INFO`, property sync). Door changes are
   sent as `PROPERTY_REPORT` with `ENTRY_DETECTED` (property 15); battery comes from HA.
