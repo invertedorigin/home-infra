@@ -94,11 +94,16 @@ spec:
                   sys.exit(print(f"AI Key MAC {mac or '-'} is fine; no reset"))
               removed = reset_adoption_state(state, target="aikey", clear_tls_pins=False)
               print(f"AI Key MAC {mac} is not Ubiquiti; reset {[p.name for p in removed]}; re-adopt in Protect")
+          # The image's python3 carries a cap_net_bind_service file capability, so
+          # exec fails with EPERM unless that capability is in the bounding set and
+          # file capabilities may apply (same as the main container).
           securityContext:
-            allowPrivilegeEscalation: false
+            allowPrivilegeEscalation: true
             capabilities:
               drop:
                 - ALL
+              add:
+                - NET_BIND_SERVICE
             runAsNonRoot: true
             runAsUser: 10001
             runAsGroup: 10001
