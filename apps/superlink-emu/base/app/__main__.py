@@ -81,7 +81,7 @@ async def main_async(args: argparse.Namespace) -> None:
         ip=ip,
         controller=controller,
         model_sysid=gcfg.get("model_sysid", "0xaeaa"),
-        firmware=gcfg.get("firmware", "1.11.0"),
+        firmware=gcfg.get("firmware", "1.23.0"),
         control_port=int(gcfg.get("control_port", 7442)),
         ws_path=gcfg.get("ws_path", "/camera/1.0/ws"),
     )
