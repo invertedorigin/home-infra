@@ -1,2 +1,7 @@
 resources:
 - ../../base
+
+# Temporary etcd latency comparison. Remove this override to resume scanning.
+replicas:
+- name: trivy-operator
+  count: 0
