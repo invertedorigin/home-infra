@@ -15,6 +15,17 @@ helmCharts:
   valuesInline:
     crds:
       enabled: true
+    # The bundled ceph-csi-operator subchart pins a stale image tag (Rook v1.21.5
+    # ships chart 1.1.1 with image v1.1.0). The operator image selects the whole
+    # CSI image set (cephcsi + sidecars), so pin it here, matching the Rook
+    # release's subchart and the ceph-csi-drivers chart below (Renovate groups
+    # all of these as "rook-ceph"). Leave the csi.* image values empty.
+    ceph-csi-operator:
+      controllerManager:
+        manager:
+          image:
+            repository: quay.io/cephcsi/ceph-csi-operator
+            tag: v1.1.1@sha256:201d76d69b85654f4d1260e59eb4cfc7e5abce4fbb718caf22ddcf2d68863b9c
     csi:
       # v1.20: CSI drivers are managed by the ceph-csi-operator (installed as a
       # subchart here); driver settings moved to the ceph-csi-drivers chart below
@@ -36,7 +47,7 @@ helmCharts:
 # names of existing PVs/StorageClasses/VolumeSnapshotClasses.
 - name: ceph-csi-drivers
   repo: https://ceph.github.io/ceph-csi-operator
-  version: 1.1.0
+  version: 1.1.1
   releaseName: ceph-csi-drivers
   namespace: rook-ceph
   valuesInline:

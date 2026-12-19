@@ -188,7 +188,9 @@
         "cert-manager",
         "metrics-server",
         "ingress-nginx",
-        "cloudnative-pg"
+        "cloudnative-pg",
+        "ceph-csi-drivers",
+        "quay.io/cephcsi/ceph-csi-operator"
       ],
       "automerge": false
     },
@@ -314,6 +316,29 @@
         "*"
       ],
       "automerge": false
+    },
+    {
+      "description": "Rook bundles ceph-csi-operator, whose image pins the whole CSI image set (cephcsi + sidecars). Update Rook, the operator image and the ceph-csi-drivers chart in one PR.",
+      "groupName": "rook-ceph",
+      "groupSlug": "rook-ceph",
+      "matchPackageNames": [
+        "rook-ceph",
+        "rook-ceph-cluster",
+        "ceph-csi-drivers",
+        "quay.io/cephcsi/ceph-csi-operator"
+      ]
+    },
+    {
+      "description": "ceph-csi-operator/drivers minor or major bumps must follow a Rook release that bundles them; require Dependency Dashboard approval.",
+      "matchPackageNames": [
+        "ceph-csi-drivers",
+        "quay.io/cephcsi/ceph-csi-operator"
+      ],
+      "matchUpdateTypes": [
+        "major",
+        "minor"
+      ],
+      "dependencyDashboardApproval": true
     }
   ],
   "customDatasources": {
