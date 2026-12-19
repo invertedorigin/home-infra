@@ -26,12 +26,12 @@ patches:
 helmCharts:
 - name: ollama
   repo: https://otwld.github.io/ollama-helm/
-  version: 1.97.0
+  version: 1.98.0
   releaseName: ollama
   valuesInLine:
     image:
       repository: ollama/ollama
-      tag: "0.40.22"
+      tag: "0.40.24"
     replicaCount: 1
     extraEnv:
       - name: OLLAMA_KEEP_ALIVE
