@@ -339,6 +339,13 @@
         "minor"
       ],
       "dependencyDashboardApproval": true
+    },
+    {
+      "description": "Kubernetes minors must stay within the running Talos minor's supported range (pkg/machinery/compatibility/talosXYZ MaximumKubernetesVersion). Talos 1.14 supports up to 1.37. Raise together with Talos (1.15 -> <1.39.0), and check Cilium's tested Kubernetes list first.",
+      "matchPackageNames": [
+        "kubernetes/kubernetes"
+      ],
+      "allowedVersions": "<1.38.0"
     }
   ],
   "customDatasources": {
