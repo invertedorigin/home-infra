@@ -117,7 +117,6 @@
       "matchPackageNames": [
         "ghcr.io/home-assistant/home-assistant",
         "ghcr.io/home-assistant-libs/python-matter-server",
-        "ghcr.io/zwave-js/zwave-js-ui",
         "ghcr.io/paperless-ngx/paperless-ngx",
         "vaultwarden/server",
         "teslamate/teslamate",
