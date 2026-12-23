@@ -41,3 +41,20 @@ patches:
     - op: add
       path: /metadata/annotations/argocd.argoproj.io~1sync-options
       value: ServerSideApply=true
+
+# The plugin reads SIDECAR_IMAGE from its ConfigMap only at startup, so a
+# sidecar bump alone does not restart it. Copy the value into the pod template
+# so every bump rolls the plugin.
+replacements:
+- source:
+    kind: ConfigMap
+    name: plugin-barman-cloud-config
+    fieldPath: data.SIDECAR_IMAGE
+  targets:
+  - select:
+      kind: Deployment
+      name: barman-cloud-plugin-barman-cloud
+    fieldPaths:
+    - spec.template.metadata.annotations.home-infra/sidecar-image
+    options:
+      create: true
