@@ -94,7 +94,7 @@ helmCharts:
 
 - name: open-webui
   repo: https://helm.openwebui.com/
-  version: 18.5.0
+  version: 19.3.0
   releaseName: open-webui
   valuesInLine:
     ollama:
