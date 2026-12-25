@@ -99,7 +99,7 @@ helmCharts:
     operatorNamespace: rook-ceph
     cephImage:
       repository: quay.io/ceph/ceph
-      tag: v19.2.7
+      tag: v19.2.8
     cephClusterSpec:
       external:
         enable: true
