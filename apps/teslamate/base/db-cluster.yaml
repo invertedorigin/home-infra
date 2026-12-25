@@ -14,7 +14,7 @@ metadata:
   namespace: teslamate
 spec:
   instances: 1
-  imageName: dhi.io/postgres:18.7-debian13@sha256:f3667335d7215c57c3d096661d24211bae656b7ba3b2b3fe00f8c18bd6caa761
+  imageName: dhi.io/postgres:18.7-debian13@sha256:95ecf372e1e48ee94991d1bbb526d11726d9a713ecbb854578da4b569f83c0b5
   imagePullSecrets:
     - name: dhi-pull-secret
   postgresUID: 70
