@@ -27,7 +27,7 @@ spec:
           type: RuntimeDefault
       containers:
       - name: speedtest
-        image: ghcr.io/ozark-connect/speedtest:2.12.8@sha256:12884766155d02a223074a20298e8b90b563863d57b6c37978d711e60171176d
+        image: ghcr.io/ozark-connect/speedtest:2.12.10@sha256:f00d5621de88efe51e294e15fbb9ef8ac7407c6c5482eadd08624ee0ebe6f4a6
         env:
         - name: TZ
           value: America/Denver
