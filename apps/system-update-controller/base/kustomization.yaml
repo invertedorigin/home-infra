@@ -5,7 +5,6 @@ resources:
 - github.com/rancher/system-upgrade-controller?ref=v0.21.1&submodules=false
 - service-account.yaml
 - talos-update-plan.yaml
-- etcd-check-job.yaml
 - kube-update-plan.yaml
 
 images:
