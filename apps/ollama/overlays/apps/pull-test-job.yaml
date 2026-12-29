@@ -1,0 +1,39 @@
+# One-off stress test: download a 3.5 GB image to all three nodes at once to see
+# whether etcd copes now that every Talos VM runs from local storage.
+# Removes itself 30 minutes after it finishes.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pull-test-all
+  namespace: ollama
+  annotations:
+    # Don't mark the app OutOfSync once this file is removed from git.
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+spec:
+  parallelism: 3
+  completions: 3
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  ttlSecondsAfterFinished: 1800
+  template:
+    metadata:
+      labels:
+        app: pull-test-all
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchLabels:
+                app: pull-test-all
+            topologyKey: kubernetes.io/hostname
+      containers:
+      - name: pull-test
+        image: ollama/ollama:0.40.23
+        command: ["/bin/true"]
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
