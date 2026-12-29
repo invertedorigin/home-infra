@@ -6,7 +6,6 @@ kind: Kustomization
 # overlay's full base if they are wanted again.
 resources:
 - ../../base
-- pull-test-job.yaml
 
 patches:
 # Stable Service IP for clients that address Ollama by IP.
