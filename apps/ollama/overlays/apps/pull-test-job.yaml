@@ -1,0 +1,28 @@
+# One-off test: download a 3.5 GB image to node-3 to see whether etcd stalls
+# now that the VM's disk is on local storage. Removes itself after 15 minutes.
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: pull-test
+  namespace: ollama
+  annotations:
+    # Don't mark the app OutOfSync once this file is removed from git.
+    argocd.argoproj.io/compare-options: IgnoreExtraneous
+spec:
+  backoffLimit: 0
+  activeDeadlineSeconds: 900
+  ttlSecondsAfterFinished: 900
+  template:
+    spec:
+      restartPolicy: Never
+      automountServiceAccountToken: false
+      nodeSelector:
+        kubernetes.io/hostname: node-3
+      containers:
+      - name: pull-test
+        image: ollama/ollama:0.40.25
+        command: ["/bin/true"]
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
