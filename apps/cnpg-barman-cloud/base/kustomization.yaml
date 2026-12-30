@@ -24,7 +24,7 @@ helmCharts:
     image:
       registry: dhi.io
       repository: cloudnative-pg-plugin-barman-cloud
-      tag: 0.16.0-debian13@sha256:a1888edf13e6020a355ede1a5709864aedaaa34669c62eae9304641412ad3c0f
+      tag: 0.16.0-debian13@sha256:55abd987a0fd51fd12383f17a50cab5f23736a4b0f576da60f969b307f4cc4ca
     sidecarImage:
       registry: dhi.io
       repository: cloudnative-pg-plugin-barman-cloud-sidecar
