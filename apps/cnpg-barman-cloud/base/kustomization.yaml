@@ -28,7 +28,7 @@ helmCharts:
     sidecarImage:
       registry: dhi.io
       repository: cloudnative-pg-plugin-barman-cloud-sidecar
-      tag: 0.16.0-debian13@sha256:5efb773e0d94d7576f41004c31d50f62c76117d96a630bbc441a29cfa40ddc96
+      tag: 0.16.0-debian13@sha256:09e778e5def40c010f1394e52a2ec251d71983dc8239c724c9094f0ff20f45be
     imagePullSecrets:
     - name: dhi-pull-secret
 
