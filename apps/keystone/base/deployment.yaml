@@ -76,7 +76,7 @@ spec:
         # on start and waits to be re-adopted. Models, faces, history, the search
         # database and TLS pins are kept. A no-op once the MAC is Ubiquiti.
         - name: reset-non-ubiquiti-mac
-          image: ghcr.io/seearms/keystone-aio:0.1.15@sha256:edbf17f703b77809537f9f45d45488aa58a0e6e2b95e86be643410b29763989c
+          image: ghcr.io/seearms/keystone-aio:0.1.16@sha256:36f7b12bde840cebfffa4119b9bb45de8ef91d914143971a8ecb56118998eac5
           command:
             - python3
             - -I
@@ -112,7 +112,7 @@ spec:
               name: data
       containers:
         - name: main
-          image: ghcr.io/seearms/keystone-aio:0.1.15@sha256:edbf17f703b77809537f9f45d45488aa58a0e6e2b95e86be643410b29763989c
+          image: ghcr.io/seearms/keystone-aio:0.1.16@sha256:36f7b12bde840cebfffa4119b9bb45de8ef91d914143971a8ecb56118998eac5
           env:
             - name: TZ
               value: America/Denver
